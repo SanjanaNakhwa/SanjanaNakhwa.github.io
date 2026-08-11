@@ -7,21 +7,21 @@
 
         <title>SanjanaNakhwa</title>
         <link rel="stylesheet" type="text/css" href="./website.css">
-    
+
 
         <link rel="stylesheet"
         href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     </head>
 
 
     <body>
         <!-----Start header----->
         <header>
-            <a href="#" class ="logo">Portfolio</a>
+            <a href="#home" class="logo">Sanjana<span class="dot">.</span></a>
             <div class="bx bx-menu" id="menu-icon"></div>
 
             <ul class="navbar">
@@ -30,21 +30,28 @@
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact Me</a></li>
-                
+
             </ul>
-            <a href="#" class="h-btn" onclick="location.href='https://www.linkedin.com/in/sanjana-nakhwa-4b2145129/'">Lets Connect</a>
+            <a href="#" class="h-btn" onclick="location.href='https://www.linkedin.com/in/sanjana-nakhwa-4b2145129/'">Let's Connect</a>
 
         </header>
 
         <!------Start home------->
         <section class="home" id="home">
-            <div class="home-text">
-                <h4> Hello, It's Me </h4>
-                <h1>Sanjana <span>Nakhwa</span></h1>
-                <h3>I'm a UI/UX Designer</h3>
-                <div class="newsletter">
-                    
+            <div class="home-inner">
+                <p class="kicker">Hello, it's me <span class="accent-mark">*</span></p>
+                <h1 class="hero-name">Sanjana<br>Nakhwa</h1>
+                <p class="hero-role">I'm a Product Designer</p>
+                <div class="hero-cta">
+                    <a href="#projects" class="btn">View My Work</a>
+                    <a href="#contact" class="btn outline">Get In Touch</a>
                 </div>
+            </div>
+            <div class="hero-meta">
+                <span>Available for full-time opportunities</span>
+                <a href="#about" class="scroll-cue" aria-label="Scroll down">
+                    <i class='bx bx-chevron-down'></i>
+                </a>
             </div>
         </section>
 
@@ -52,16 +59,12 @@
 
         <!------Start About------->
         <section class="about" id="about">
-            <div class="about-img">
-                <img src="images/Sanjana.JPG">
-            </div>
-
             <div class="about-text">
-                <h2> About Me</h2>
-                <h5>UX <span>Designer</span></h5>
-                <p> I am a Master's student in Computer Science at UMASS Boston with a passion for designing beautiful websites. Currently, I'm eager to deepen my knowledge in Machine Learning and AI. I enjoy attending tech conferences, meeting new people, and spending time outdoors.
-                </p>
-                <a href="https://drive.google.com/file/d/1oSSaN0bIZUw6XDy7yeFsNGyiXoFrWHPi/view?usp=sharing" class="btn" target="_blank">Download CV</a> 
+                <h5>Product Designer</h5>
+                <h2>About Me</h2>
+                <p>Good design is invisible — bad design ruins your whole week. I'm Sanjana, a product designer focused on building SaaS experiences that are accessible, scalable, and actually easy to use.</p>
+                <p>I've designed and shipped product flows within MEDITECH's SaaS healthcare platform, including secure sign-in and onboarding for the MyHealth Patient Portal, plus independent projects like Nudge on the side.</p>
+                <a href="https://drive.google.com/file/d/1oSSaN0bIZUw6XDy7yeFsNGyiXoFrWHPi/view?usp=sharing" class="btn" target="_blank">Download CV</a>
             </div>
         </section>
 
@@ -86,8 +89,8 @@
                 </div>
 
                 <div class="row">
-                    <i class='bx bxl-css3' ></i>                    
-                    <i class='bx bxl-javascript' ></i>  
+                    <i class='bx bxl-css3' ></i>
+                    <i class='bx bxl-javascript' ></i>
                     <i class='bx bxl-visual-studio' ></i>
                     <i class='bx bxl-flutter' ></i>
                     <h3> Technical Skills</h3>
@@ -119,6 +122,16 @@
 
             <div class="project-content">
                 <div class = "box">
+                    <a href="mfa-secure-signin.html" class="cover-placeholder">
+                        <i class='bx bxs-shield-alt-2'></i>
+                        <span>Secure Sign-In / MFA</span>
+                    </a>
+                    <p> Secure Sign-In (MFA) — Meditech</p>
+                    <h5> Designed the multi-factor authentication experience for a healthcare patient portal as Lead Product Designer. Shipped to production, adopted by 30+ healthcare organizations. </h5>
+
+                </div>
+
+                <div class = "box">
                     <a href="https://docs.google.com/presentation/d/1Ra1tUiDpz4Dug1u9DEzaxDh7GaKSR0pLDv9DFF6V6QE/edit?usp=sharing"><img src ="images/F.JPG"></a>
                     <p> Insight Mobile App</p>
                     <h5> Designing a UI using Figma and converting into HTML and CSS using plugins </h5>
@@ -134,9 +147,9 @@
                 </div>
 
                 <div class = "box">
-                    <a href="https://www.canva.com/design/DAGIl284HWk/nIXx6yUcBWJ_Nv-oXnl-eA/edit?utm_content=DAGIl284HWk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton"><img src ="images/ss.jpg"></a>
-                    <p> Accessibility Case Study</p>
-                    <h5> This presentation explores the principles, techniques, and benefits of integrating accessibility into UX design.</h5>
+                    <a href="accessibility-ux.html"><img src ="images/ss.jpg"></a>
+                    <p> Enhancing UX through Accessibility</p>
+                    <h5> A research deck on WCAG principles, practical implementation techniques, and what accessible design looks like in practice.</h5>
 
                 </div>
 
@@ -157,35 +170,36 @@
         <section class="contact" id="contact">
             <div class="contact-form" >
                 <h2> Hire Me</h2>
-                <p>I am available for full-time opportunities in UI/UX and Software Engineering and roles. 
+                <p>I am available for full-time opportunities in Product Design and Software Engineering roles.
                 You can connect to me via E-mail: Sanjananakhwa1309@gmail.com
                 </p>
 
                 <form action="https://formsubmit.co/07e470dccb90c2d477583b68c00cd62c" method="POST">
                     <label for="email">Email Address</label>
                     <input type="email" id="email" name="email" placeholder="example@example.com">
-                    
+
                     <input type="hidden" name="_subject" value="New Portfolio Reach-out!">
-                    
+
                     <label for="name">Your Name</label>
                     <input type="text" id="name" name="name" placeholder="John Doe" required>
-                    
+
                     <label for="message">Your Message</label>
                     <textarea id="message" name="message" placeholder="Hi, I would like to connect with you regarding..." cols="30" rows="10" required></textarea>
-                    
-                    <input type="submit" value="Submit" class="send">
-                    
-               </form>
-            </div>
 
-            <div class="contact-img">
-                <img src="images/SanjanaContact.JPG">
+                    <input type="submit" value="Submit" class="send">
+
+               </form>
             </div>
         </section>
 
 
         <!-----footer Start------>
         <div class="footer">
+            <div class="footer-social">
+                <a href="https://github.com/SanjanaNakhwa" target="_blank" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+                <a href="https://www.linkedin.com/in/sanjana-nakhwa-4b2145129/" target="_blank" aria-label="LinkedIn"><i class='bx bxl-linkedin-square'></i></a>
+                <a href="mailto:Sanjananakhwa1309@gmail.com" aria-label="Email"><i class='bx bx-envelope'></i></a>
+            </div>
             <p>Copyright © 2023 | All Rights Reserved | ThankYou for checking out my Website!<span class ="heart">♥</span></p>
         </div>
 
@@ -195,8 +209,8 @@
         <!-------lINK TO JS-------->
         <script type="text/javascript" src="script.js"></script>
         <script src="https://smtpjs.com/v3/smtp.js"></script>
-       
-        
+
+
 
     </body>
 

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width" initial-scale="1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+        <title>Secure Sign-In (MFA) — Case Study | Sanjana Nakhwa</title>
+        <link rel="stylesheet" type="text/css" href="./website.css">
+        <link rel="stylesheet" type="text/css" href="./case-study.css">
+
+        <link rel="stylesheet"
+        href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    </head>
+
+    <body>
+        <!-----Start header----->
+        <header>
+            <a href="index.html" class="logo">Sanjana<span class="dot">.</span></a>
+            <div class="bx bx-menu" id="menu-icon"></div>
+
+            <ul class="navbar">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About Me</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="index.html#contact">Contact Me</a></li>
+            </ul>
+            <a href="#" class="h-btn" onclick="location.href='https://www.linkedin.com/in/sanjana-nakhwa-4b2145129/'">Let's Connect</a>
+        </header>
+
+        <main class="case-study">
+            <section class="cs-hero">
+                <a href="index.html#projects" class="back-link"><i class='bx bx-left-arrow-alt'></i> Back to Projects</a>
+
+                <p class="kicker">Case Study <span class="accent-mark">*</span></p>
+                <h1>Secure Sign-In (MFA)</h1>
+                <p class="cs-subtitle">Designing verification that adapts to every organization, for Meditech's healthcare patient portal.</p>
+
+                <div class="cs-meta">
+                    <div>
+                        <span>Role</span>
+                        <p>Lead Product Designer. First large-scale project — designed every screen and interaction pattern, in close collaboration with PM and Engineering.</p>
+                    </div>
+                    <div>
+                        <span>Status</span>
+                        <p>Shipped to production</p>
+                    </div>
+                    <div>
+                        <span>Scale</span>
+                        <p>30+ healthcare organizations, across multiple facility buildings and multiple countries</p>
+                    </div>
+                    <div>
+                        <span>Business Impact</span>
+                        <p>Unblocked deals stalled on MFA before adopting the platform — confirmed directly by leadership and sales.</p>
+                    </div>
+                </div>
+
+                <div class="cs-cta">
+                    <a href="https://www.figma.com/proto/7OOkerEMhPJVnCu3tBTT4H/MFA-Case-Study---Generic-Screens?node-id=0-1&t=6kCAGx9y6y2cmPqz-1" class="btn" target="_blank" rel="noopener">Open Prototype in Figma</a>
+                    <a href="#reflection" class="btn outline">Read the Full Case Study</a>
+                </div>
+
+                <div class="cs-embed">
+                    <iframe src="https://embed.figma.com/design/7OOkerEMhPJVnCu3tBTT4H/MFA-Case-Study---Generic-Screens?node-id=0-1&embed-host=share" allowfullscreen loading="lazy" title="Secure Sign-In (MFA) — Figma prototype"></iframe>
+                </div>
+            </section>
+
+            <div class="cs-disclaimer">
+                <p><strong>Disclaimer:</strong> All screens shown are generic recreations built after the fact to protect confidential/NDA'd product details. They represent the design decisions and interaction patterns of the shipped feature, not the literal MEDITECH-branded UI.</p>
+            </div>
+
+            <article class="cs-body">
+                <section>
+                    <h2>Why This Mattered</h2>
+                    <p>MFA wasn't just a feature request. It was a dealbreaker.</p>
+                    <p>Multiple healthcare organizations were holding off on adopting the platform entirely because it lacked multi-factor authentication, a hard requirement for handling patient health data. Leadership and sales confirmed this directly. These were real deals, stuck and waiting on this exact flow.</p>
+                    <p>Once it shipped, more than thirty organizations adopted it, across multiple facility buildings and multiple countries. This design didn't just launch. It unlocked revenue that had been sitting stalled.</p>
+                </section>
+
+                <section>
+                    <h2>Context</h2>
+                    <p>MyHealth is a patient portal used by healthcare organizations worldwide, each running its own configuration of the platform.</p>
+                    <p>The team needed to add multi-factor authentication to protect patient health records. The real challenge wasn't designing one secure sign-in flow. It was designing one system that could correctly represent dozens of different organizational policies, without the patient ever seeing a confusing or inconsistent experience.</p>
+                </section>
+
+                <section>
+                    <h2>Problem Statement</h2>
+                    <p>Every organization is different. Some require MFA for every patient. Some make it optional. Some support only email. Some support only SMS. Some let the patient choose. Some patients already have a phone number and email on file. Others have neither.</p>
+                    <p>One shared component library had to hold up correctly across every one of those permutations, without engineering hand-building a new screen for every org's configuration.</p>
+                    <p>And this is healthcare data. Every screen also had to satisfy real security and accessibility constraints, not decorative ones.</p>
+                </section>
+
+                <section>
+                    <h2>Design Goals</h2>
+                    <ul class="cs-list">
+                        <li><strong>Configurable, not one-size-fits-all.</strong> Support org-level settings for whether MFA is required, optional, or disabled, and which verification methods are available.</li>
+                        <li><strong>Secure by default.</strong> Every screen designed defensively, assuming an attacker could be watching, not just designed to look clean.</li>
+                        <li><strong>Accessible by default.</strong> Labels, error states, and navigation meet WCAG standards. Never color alone.</li>
+                        <li><strong>Resilient to failure.</strong> Codes fail to send. Users mistype. Devices get abandoned mid-flow. Every failure mode gets a designed answer, not a dead end.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Three Experience Paths</h2>
+                    <h3>1. The standard path</h3>
+                    <p>Sign in, optionally enable secure sign-in, verify with a code, done. Where MFA is optional, every step is skippable, and "Skip for now" is explicit, never hidden.</p>
+                    <h3>2. The missing-contact-info path</h3>
+                    <p>Organization requires MFA, but the patient has no email or phone on file. The flow collects it in place, as a required step inside account setup, not a full context switch. If the org supports both email and SMS, we collect both, so the patient has a choice going forward.</p>
+                    <h3>3. The failure-recovery path</h3>
+                    <p>Codes don't arrive. Codes get entered wrong. Attempts run out. Each gets its own screen, but every screen reuses the same components, the same code field, the same error banner, so the system stays consistent even under failure.</p>
+                </section>
+
+                <section>
+                    <h2>Designing for Failure Gracefully</h2>
+                    <p>A few decisions worth calling out came directly out of security or accessibility review, not visual polish.</p>
+                    <ul class="cs-list">
+                        <li><strong>One code field, not six boxes.</strong> Six boxes silently reveal code length to anyone watching over the user's shoulder. I pushed back initially, since six boxes read cleaner and users often copy and paste codes, which behaves inconsistently across six separate inputs. In the end, the security argument won and one field shipped.</li>
+                        <li><strong>Partial masking, everywhere.</strong> Email shows only first and last character. Phone shows only the last four digits. Patients confirm <em>this is my contact info</em>, without the full value ever appearing on-screen.</li>
+                        <li><strong>Exceeded attempts reuses the sign-in screen.</strong> It's not a dead-end lockout page, but a temporary block, with an error banner layered on top. It's honest about what's actually happening: the user can come back and try again later.</li>
+                        <li><strong>Failed delivery still shows the code field, live.</strong> Delivery failures aren't always accurate. A code may still arrive. The user isn't blocked from trying, and Cancel lets them switch methods instead.</li>
+                        <li><strong>Errors link directly to the field.</strong> The field name is an inline link inside the error banner. A screen reader or keyboard user jumps straight to the fix, never relying on color alone.</li>
+                        <li><strong>Labels sit above inputs, always.</strong> Placeholder-only labels disappear the moment a user types, and assistive tech doesn't announce them the same way. Every field got a persistent, visible label.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Validation</h2>
+                    <p>There were three dedicated review passes, each its own session rather than one combined check. An accessibility review against WCAG standards, a security sign-off on masking, lockout, and error handling, and stakeholder walkthroughs of every state with PM and engineering. Issues like the code-length exposure surfaced and got resolved before dev handoff, not after launch.</p>
+                    <p>The security review is also where "Remember this device" got its final shape. Rather than a fixed trust period, it's an internal parameter each organization sets independently, how many days a device stays trusted before MFA is required again. A hospital handling especially sensitive records sets that window short. Another organization sets it longer for convenience. So configurable per organization wasn't just a UI idea. It went all the way down into the security model itself.</p>
+                </section>
+
+                <section>
+                    <h2>Outcome</h2>
+                    <p>This shipped to production and was adopted by more than thirty healthcare organizations, spanning multiple facility buildings and multiple countries. Several of those organizations had been stalled on adopting the broader platform until MFA existed, which leadership and sales confirmed directly. This didn't just ship a feature. It unblocked real business relationships that had been stuck.</p>
+                    <p>The single biggest design challenge, and the thing I'd want a hiring manager to take away from this project, was building one coherent design system flexible enough to correctly represent every organization's security configuration, without that flexibility ever becoming visible or confusing to the patient using it. The patient should never have to know their organization's backend settings; they should just experience a sign-in flow that makes sense.</p>
+                </section>
+
+                <section>
+                    <h2>Post-MVP: What I Learned</h2>
+                    <ul class="cs-list">
+                        <li><strong>A design system is only proven once it survives real edge cases.</strong> The flow felt complete after the happy path and a couple failure states. It wasn't tested until we mapped every permutation, required vs. optional, email vs. SMS vs. both, missing contact info vs. complete. Post-MVP, the real work was stress-testing the component library, not adding new screens.</li>
+                        <li><strong>Consistency has to be designed in, not cleaned up after.</strong> Once patients hit this flow repeatedly, small inconsistencies became visible in a way they weren't during initial review. Reusing the same components everywhere wasn't just faster to build. It's what made the experience feel trustworthy under repeat use.</li>
+                        <li><strong>Failure states deserve attention up front, not backfilled.</strong> The screens I'm proudest of, exceeded attempts, failed delivery, invalid format, weren't in the original scope. They got added after real failure modes surfaced post-launch. I'd design those states first next time.</li>
+                        <li><strong>"Optional" is a real design state, not a fallback.</strong> Skip had to be a first-class path, not an escape hatch. Treating configurability as core to the design, not bolted on later, made the system far easier to extend.</li>
+                    </ul>
+                </section>
+
+                <section id="reflection">
+                    <h2>Reflection</h2>
+                    <p>This was my first large-scale project. I designed every screen and interaction pattern myself, but relied heavily on my PM's input to understand each organization's requirements, and on engineering and other designers to pressure-test decisions like the code field debate above. I leaned on that collaboration more than I might on a project I owned end-to-end today. Working across PM and engineering on this made clear how much of "good security UX" is actually about being honest with the user about what's happening, not hiding failure states behind vague messaging, and not asking users to trust a system that doesn't explain itself. The accessibility work also reinforced something I try to carry into every project now: color and placement are never a substitute for a real, persistent, programmatically-associated label.</p>
+                </section>
+            </article>
+
+            <div class="cs-cta cs-cta-bottom">
+                <a href="https://www.figma.com/proto/7OOkerEMhPJVnCu3tBTT4H/MFA-Case-Study---Generic-Screens?node-id=0-1&t=6kCAGx9y6y2cmPqz-1" class="btn" target="_blank" rel="noopener">View Interactive Prototype</a>
+                <a href="index.html#projects" class="btn outline">Back to Projects</a>
+            </div>
+        </main>
+
+        <!-----footer Start------>
+        <div class="footer">
+            <div class="footer-social">
+                <a href="https://github.com/SanjanaNakhwa" target="_blank" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+                <a href="https://www.linkedin.com/in/sanjana-nakhwa-4b2145129/" target="_blank" aria-label="LinkedIn"><i class='bx bxl-linkedin-square'></i></a>
+                <a href="mailto:Sanjananakhwa1309@gmail.com" aria-label="Email"><i class='bx bx-envelope'></i></a>
+            </div>
+            <p>Copyright © 2023 | All Rights Reserved | ThankYou for checking out my Website!<span class ="heart">♥</span></p>
+        </div>
+
+        <!-------lINK TO JS-------->
+        <script type="text/javascript" src="script.js"></script>
+    </body>
+</html>

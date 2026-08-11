@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width" initial-scale="1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+        <title>Enhancing UX through Accessibility | Sanjana Nakhwa</title>
+        <link rel="stylesheet" type="text/css" href="./website.css">
+        <link rel="stylesheet" type="text/css" href="./case-study.css">
+
+        <link rel="stylesheet"
+        href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    </head>
+
+    <body>
+        <!-----Start header----->
+        <header>
+            <a href="index.html" class="logo">Sanjana<span class="dot">.</span></a>
+            <div class="bx bx-menu" id="menu-icon"></div>
+
+            <ul class="navbar">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About Me</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="index.html#contact">Contact Me</a></li>
+            </ul>
+            <a href="#" class="h-btn" onclick="location.href='https://www.linkedin.com/in/sanjana-nakhwa-4b2145129/'">Let's Connect</a>
+        </header>
+
+        <main class="case-study">
+            <section class="cs-hero">
+                <a href="index.html#projects" class="back-link"><i class='bx bx-left-arrow-alt'></i> Back to Projects</a>
+
+                <p class="kicker">Research &amp; Presentation <span class="accent-mark">*</span></p>
+                <h1>Enhancing UX through Accessibility</h1>
+                <p class="cs-subtitle">A deep dive into why accessibility matters, the WCAG framework, and how to build it into a design process from day one — not bolt it on afterward.</p>
+
+                <div class="cs-meta">
+                    <div>
+                        <span>Role</span>
+                        <p>Researcher &amp; Presenter</p>
+                    </div>
+                    <div>
+                        <span>Format</span>
+                        <p>Slide deck / presentation</p>
+                    </div>
+                    <div>
+                        <span>Year</span>
+                        <p>2024</p>
+                    </div>
+                    <div>
+                        <span>Focus</span>
+                        <p>WCAG principles, practical design &amp; dev techniques</p>
+                    </div>
+                </div>
+
+                <div class="cs-cta">
+                    <a href="https://www.canva.com/design/DAGIl284HWk/nIXx6yUcBWJ_Nv-oXnl-eA/edit?utm_content=DAGIl284HWk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" class="btn" target="_blank" rel="noopener">View Original Slides</a>
+                    <a href="#conclusion" class="btn outline">Read the Full Deck</a>
+                </div>
+            </section>
+
+            <article class="cs-body">
+                <section>
+                    <h2>What is Accessibility?</h2>
+                    <p>Accessibility in UX design refers to the practice of creating digital products that can be used by people of all abilities and disabilities. This includes ensuring that all users, regardless of their physical, sensory, or cognitive abilities, can perceive, understand, navigate, and interact with digital content effectively.</p>
+                    <p>Accessibility ensures that digital products are usable by people with a wide range of abilities, including those with:</p>
+                    <ul class="cs-list">
+                        <li><strong>Visual impairments</strong> — blindness, low vision, color blindness</li>
+                        <li><strong>Hearing impairments</strong> — deafness, hard of hearing</li>
+                        <li><strong>Motor impairments</strong> — limited dexterity, paralysis</li>
+                        <li><strong>Cognitive impairments</strong> — dyslexia, learning disabilities</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Why It Matters — By the Numbers</h2>
+                    <div class="cs-stats">
+                        <div>
+                            <div class="stat-num">1B+</div>
+                            <div class="stat-label">people — about 15% of the world's population — live with some form of disability, per the World Health Organization.</div>
+                        </div>
+                        <div>
+                            <div class="stat-num">26%</div>
+                            <div class="stat-label">of U.S. adults have some type of disability, according to the CDC.</div>
+                        </div>
+                        <div>
+                            <div class="stat-num">71%</div>
+                            <div class="stat-label">of users with disabilities will leave a website that's difficult to use — a market with over $2 trillion in spending power globally (Click-Away Pound Survey).</div>
+                        </div>
+                    </div>
+                    <p><strong>Legal &amp; ethical considerations:</strong> The Americans with Disabilities Act (ADA) prohibits discrimination against individuals with disabilities in all areas of public life. The <a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener">Web Content Accessibility Guidelines (WCAG)</a> provide the international standard for making web content more accessible. Designing with accessibility in mind promotes equal access to information and services, fostering a more inclusive society where everyone has the opportunity to participate fully.</p>
+                </section>
+
+                <section>
+                    <h2>Business Benefits</h2>
+                    <ul class="cs-list">
+                        <li><strong>Wider audience reach.</strong> By making products accessible, businesses can tap into a larger market, including people with disabilities, their families, and friends.</li>
+                        <li><strong>Improved user satisfaction.</strong> Accessible designs often lead to better overall usability, benefiting all users, including those without disabilities.</li>
+                        <li><strong>Enhanced brand reputation.</strong> Companies known for their commitment to accessibility often enjoy a positive brand image and increased customer loyalty.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>The WCAG Framework: POUR</h2>
+                    <p>WCAG provides guidelines for accessible web content, organized into four principles with guidelines and success criteria at levels A, AA, and AAA (best). The current version is WCAG 2.1, with 2.2 and 3.0 in development.</p>
+
+                    <h3>Perceivable — ensuring content can be seen and heard</h3>
+                    <ul class="cs-list">
+                        <li><strong>Text alternatives:</strong> alt text for images, transcripts for audio.</li>
+                        <li><strong>Time-based media:</strong> captions for videos.</li>
+                        <li><strong>Adaptable content:</strong> content that can change layout without losing meaning.</li>
+                        <li><strong>Distinguishable:</strong> sufficient color contrast, audio control options.</li>
+                    </ul>
+
+                    <h3>Operable — making interfaces usable with all tools</h3>
+                    <ul class="cs-list">
+                        <li><strong>Keyboard accessibility:</strong> all functions available via keyboard.</li>
+                        <li><strong>Navigable:</strong> consistent navigation, clear headings, focus indicators.</li>
+                        <li><strong>Input modalities:</strong> support for various input methods (e.g., voice, gestures).</li>
+                    </ul>
+
+                    <h3>Understandable — creating clear and predictable experiences</h3>
+                    <ul class="cs-list">
+                        <li><strong>Readable:</strong> clear language, definitions for complex terms.</li>
+                        <li><strong>Predictable:</strong> consistent layout, no unexpected actions.</li>
+                        <li><strong>Input assistance:</strong> error suggestions, clear form instructions.</li>
+                    </ul>
+
+                    <h3>Robust — building content for long-term accessibility</h3>
+                    <ul class="cs-list">
+                        <li><strong>Compatible:</strong> ensure compatibility with assistive technologies.</li>
+                        <li><strong>Clean code:</strong> use semantic HTML.</li>
+                        <li><strong>ARIA:</strong> enhance accessibility with ARIA where needed.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Practical Steps and Techniques</h2>
+
+                    <h3>1. Design phase — planning for accessibility from the start</h3>
+                    <ul class="cs-list">
+                        <li><strong>Color contrast:</strong> ensure sufficient contrast for visual clarity.</li>
+                        <li><strong>Typography:</strong> use readable fonts and sizes for all users.</li>
+                        <li><strong>Structure:</strong> organize content with clear headings and navigable elements.</li>
+                        <li><strong>Text alternatives:</strong> provide descriptive alt text for images and non-text content.</li>
+                    </ul>
+
+                    <h3>2. Development phase — coding for accessibility</h3>
+                    <ul class="cs-list">
+                        <li><strong>ARIA roles and properties:</strong> enhance HTML for better interaction with assistive technologies.</li>
+                        <li><strong>Accessible forms:</strong> use clear labels and instructions for form fields.</li>
+                        <li><strong>Keyboard navigation:</strong> ensure all functionality is accessible via keyboard.</li>
+                    </ul>
+
+                    <h3>3. Testing phase — verifying accessibility</h3>
+                    <ul class="cs-list">
+                        <li><strong>Automated tools:</strong> utilize tools like WAVE, Axe, and Lighthouse to check for accessibility issues.</li>
+                        <li><strong>User testing:</strong> collect feedback from users with disabilities to identify real-world issues.</li>
+                        <li><strong>Standards compliance:</strong> validate HTML and CSS to meet accessibility standards.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Tools &amp; Resources</h2>
+                    <p><strong>Design tools:</strong> accessibility features in Sketch, Figma, and Adobe XD.</p>
+                    <p><strong>Development tools:</strong> Chrome DevTools, Axe, and Lighthouse.</p>
+                    <p><strong>Educational resources:</strong> <a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener">WCAG</a>, <a href="https://webaim.org/" target="_blank" rel="noopener">WebAIM</a>, and <a href="https://www.w3.org/WAI/" target="_blank" rel="noopener">W3C WAI</a>.</p>
+                    <p>For checking contrast specifically, the <a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener">WebAIM Contrast Checker</a> is a quick, reliable way to validate text and background color pairs against WCAG's minimum contrast ratios.</p>
+                </section>
+
+                <section>
+                    <h2>Examples of Accessible Websites</h2>
+                    <p><strong><a href="https://www.bbc.com" target="_blank" rel="noopener">BBC</a>:</strong> comprehensive use of alt text for images, high contrast between text and background, full keyboard navigability, and transcripts/captions for audio and video content.</p>
+                    <p><strong><a href="https://www.apple.com/accessibility/" target="_blank" rel="noopener">Apple</a>:</strong> clear and readable typography, VoiceOver and other assistive technology integration, structured content with headings and landmarks, and high contrast, scalable fonts.</p>
+                    <p><strong><a href="https://www.deque.com" target="_blank" rel="noopener">Deque</a>:</strong> a company dedicated to digital accessibility — comprehensive resources and tools, clear layout and structured content, and high-contrast, accessible color schemes throughout.</p>
+                </section>
+
+                <section id="conclusion">
+                    <h2>Conclusion</h2>
+                    <p><strong>Embracing accessibility in UX design</strong> comes down to a few core ideas: accessibility ensures inclusivity, legal compliance, and real business benefits. Following WCAG's four principles — Perceivable, Operable, Understandable, and Robust — gives teams a concrete framework rather than a vague aspiration. And it has to be integrated from design through development to testing, using the right tools and educational resources along the way, learning from industry leaders like BBC, Apple, and Deque.</p>
+                    <p><strong>Call to action:</strong></p>
+                    <ul class="cs-list">
+                        <li><strong>Integrate accessibility.</strong> Make it a core part of your design process, not an afterthought.</li>
+                        <li><strong>Educate and advocate.</strong> Share knowledge and advocate for accessibility within your organization.</li>
+                        <li><strong>Continuously improve.</strong> Regularly test and update your designs to maintain and improve accessibility over time.</li>
+                    </ul>
+                </section>
+            </article>
+
+            <div class="cs-cta cs-cta-bottom">
+                <a href="https://www.canva.com/design/DAGIl284HWk/nIXx6yUcBWJ_Nv-oXnl-eA/edit?utm_content=DAGIl284HWk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" class="btn" target="_blank" rel="noopener">View Original Slides</a>
+                <a href="index.html#projects" class="btn outline">Back to Projects</a>
+            </div>
+        </main>
+
+        <!-----footer Start------>
+        <div class="footer">
+            <div class="footer-social">
+                <a href="https://github.com/SanjanaNakhwa" target="_blank" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+                <a href="https://www.linkedin.com/in/sanjana-nakhwa-4b2145129/" target="_blank" aria-label="LinkedIn"><i class='bx bxl-linkedin-square'></i></a>
+                <a href="mailto:Sanjananakhwa1309@gmail.com" aria-label="Email"><i class='bx bx-envelope'></i></a>
+            </div>
+            <p>Copyright © 2023 | All Rights Reserved | ThankYou for checking out my Website!<span class ="heart">♥</span></p>
+        </div>
+
+        <!-------lINK TO JS-------->
+        <script type="text/javascript" src="script.js"></script>
+    </body>
+</html>
