@@ -19,7 +19,7 @@
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     </head>
 
 
@@ -27,14 +27,15 @@
         <!-----Start header----->
         <header>
             <a href="#home" class="logo">Sanjana<span class="dot">.</span></a>
-            <div class="bx bx-menu" id="menu-icon"></div>
+            <div class="bx bx-menu" id="menu-icon" role="button" tabindex="0" aria-expanded="false" aria-label="Open menu" aria-controls="mobile-menu"></div>
 
             <ul class="navbar">
                 <li><a href="#home">Home</a></li>
-                <li><a href="#about">About Me</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="#contact">Contact Me</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
 
             </ul>
             <div class="header-links">
@@ -44,31 +45,70 @@
 
         </header>
 
+        <!-------Start mobile menu overlay------->
+        <div class="mobile-menu" id="mobile-menu">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu-links">
+                <a href="https://drive.google.com/file/d/1oSSaN0bIZUw6XDy7yeFsNGyiXoFrWHPi/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+                <a href="https://www.linkedin.com/in/sanjana-nakhwa-4b2145129/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="mailto:Sanjananakhwa1309@gmail.com">Email</a>
+            </div>
+        </div>
+
         <!------Start home------->
         <section class="home" id="home">
             <div class="home-bg">
                 <img src="images/Sanjana.JPG" alt="" loading="eager">
             </div>
             <div class="home-inner">
-                <p class="kicker">Product Designer, Healthcare <span class="accent-mark">*</span></p>
-                <h1 class="hero-name">Sanjana<br>Nakhwa</h1>
-                <p class="hero-role">I design secure, accessible product experiences for MEDITECH's MyHealth patient portal.</p>
-                <div class="hero-cta">
-                    <a href="#featured" class="btn">View My Work</a>
-                    <a href="#contact" class="btn outline">Get In Touch</a>
+                <div class="home-text">
+                    <p class="kicker">Product Designer, Healthcare <span class="accent-mark">*</span></p>
+                    <h1 class="hero-name">Sanjana<br>Nakhwa</h1>
+                    <p class="hero-role">I design secure, accessible product experiences for MEDITECH's MyHealth patient portal.</p>
+                    <div class="hero-cta">
+                        <a href="#work" class="btn">View My Work</a>
+                        <a href="#contact" class="btn outline">Get In Touch</a>
+                    </div>
+                </div>
+
+                <div class="id-card">
+                    <div class="id-card-inner">
+                        <div class="id-card-face id-card-front">
+                            <div class="id-card-photo">
+                                <img src="images/Sanjana.JPG" alt="" loading="eager">
+                            </div>
+                            <p class="id-card-name">Sanjana Nakhwa</p>
+                            <p class="id-card-title">Product Designer</p>
+                            <div class="id-card-line"></div>
+                        </div>
+                        <div class="id-card-face id-card-back">
+                            <p class="id-card-eyebrow">Specializing In</p>
+                            <p class="id-card-back-title">Healthcare Product Design</p>
+                            <p class="id-card-back-sub">MEDITECH &middot; MyHealth Patient Portal</p>
+                            <div class="id-card-line"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="hero-meta">
                 <span>Available for full-time opportunities</span>
-                <a href="#about" class="scroll-cue" aria-label="Scroll down">
+                <a href="#work" class="scroll-cue" aria-label="Scroll down">
                     <i class='bx bx-chevron-down'></i>
                 </a>
             </div>
         </section>
 
         <!------Start Featured Work------->
-        <section class="featured" id="featured">
+        <section class="featured" id="work">
             <div class="center">
+                <span class="section-index">01</span>
                 <h2>Featured Work</h2>
                 <p>Selected case studies from healthcare product work at MEDITECH.</p>
             </div>
@@ -82,7 +122,7 @@
                     <span class="feature-link">Read the case study <i class='bx bx-right-arrow-alt'></i></span>
                 </a>
 
-                <a href="projects.html#onboarding-scheduling" class="feature-card">
+                <a href="onboarding-scheduling.html" class="feature-card">
                     <span class="tag tag-progress">In Progress</span>
                     <h3>Patient Onboarding Scheduling</h3>
                     <p class="feature-role">Product Designer, MEDITECH</p>
@@ -90,20 +130,66 @@
                     <span class="feature-link">See status <i class='bx bx-right-arrow-alt'></i></span>
                 </a>
             </div>
+        </section>
 
-            <div class="featured-more">
-                <a href="projects.html" class="btn outline">See All Projects</a>
+        <!------Start More Projects------->
+        <section class="more-projects" id="more-projects">
+            <div class="center">
+                <h2>More Projects</h2>
+                <p>A few independent projects that show range outside healthcare.</p>
             </div>
+
+            <div class="project-content">
+                <div class="box">
+                    <a href="spendwise.html"><img src="images/ExpenseTracker.jpg" alt="SpendWise expense tracking app screen" loading="lazy" width="600" height="260"></a>
+                    <span class="tag tag-soon">Coming Soon</span>
+                    <h3><a href="spendwise.html">SpendWise</a></h3>
+                    <p>A personal expense tracking app. Case study write-up in progress.</p>
+                </div>
+
+                <div class="box">
+                    <a href="nudge.html" class="cover-placeholder">
+                        <i class='bx bxs-bell'></i>
+                        <span>Nudge</span>
+                    </a>
+                    <span class="tag tag-soon">Coming Soon</span>
+                    <h3><a href="nudge.html">Nudge</a></h3>
+                    <p>An independent project on the side. Case study write-up in progress.</p>
+                </div>
+
+                <div class="box">
+                    <a href="pact.html" class="cover-placeholder">
+                        <i class='bx bxs-badge-check'></i>
+                        <span>Pact</span>
+                    </a>
+                    <span class="tag tag-soon">Coming Soon</span>
+                    <h3><a href="pact.html">Pact</a></h3>
+                    <p>An independent project on the side. Case study write-up in progress.</p>
+                </div>
+
+                <div class="box">
+                    <a href="behind-the-bar.html" class="cover-placeholder">
+                        <i class='bx bxs-coffee-alt'></i>
+                        <span>Behind the Bar</span>
+                    </a>
+                    <span class="tag tag-soon">Coming Soon</span>
+                    <h3><a href="behind-the-bar.html">Behind the Bar</a></h3>
+                    <p>An independent project on the side. Case study write-up in progress.</p>
+                </div>
+            </div>
+
+            <p class="projects-footnote">Also see <a href="guest-access-scheduling.html">Guest Access Scheduling</a>, <a href="virtual-on-demand-care.html">Virtual On-Demand Care</a>, <a href="accessibility-ux.html">a research deck on Accessibility &amp; WCAG</a>, and <a href="https://github.com/SanjanaNakhwa" target="_blank" rel="noopener">more on GitHub</a>.</p>
         </section>
 
         <!------Start About------->
         <section class="about" id="about">
             <div class="about-grid">
                 <div class="about-text">
+                    <span class="section-index">02</span>
                     <p class="eyebrow">Product Designer</p>
                     <h2>About Me</h2>
-                    <p>Good design is invisible — bad design ruins your whole week. I'm Sanjana, a product designer focused on building SaaS experiences that are accessible, scalable, and actually easy to use.</p>
-                    <p>I've designed and shipped product flows within MEDITECH's SaaS healthcare platform, including secure sign-in and onboarding for the MyHealth Patient Portal, plus independent projects like Nudge on the side.</p>
+                    <p>Good design is invisible, bad design ruins your whole week. I'm Sanjana, a product designer focused on building SaaS experiences that are accessible, scalable, and actually easy to use.</p>
+                    <p>I've designed and shipped product flows within MEDITECH's SaaS healthcare platform, including secure sign-in and onboarding for the MyHealth Patient Portal, plus independent projects like Nudge on the side. Off the clock, I'm usually hunting for the city's best cup of coffee.</p>
                     <a href="https://drive.google.com/file/d/1oSSaN0bIZUw6XDy7yeFsNGyiXoFrWHPi/view?usp=sharing" class="btn" target="_blank">Download CV</a>
                 </div>
 
@@ -116,43 +202,57 @@
         <!--Start Skills----->
         <section class="skills" id="skills">
             <div class="center">
+                <span class="section-index">03</span>
                 <h2>My Skills</h2>
-                <p>Here are a couple of my skills</p>
-
+                <p>Tools and practices I rely on every day.</p>
             </div>
 
+            <div class="skill-tags">
+                <span><i class='bx bxl-figma'></i> Figma</span>
+                <span><i class='bx bx-grid-alt'></i> Design Systems</span>
+                <span><i class='bx bx-universal-access'></i> Accessibility (WCAG)</span>
+                <span><i class='bx bx-code-alt'></i> Design-to-Dev Handoff</span>
+                <span><i class='bx bx-task'></i> JIRA</span>
+                <span><i class='bx bx-book-bookmark'></i> Confluence</span>
+            </div>
+        </section>
 
-            <div class="skills-content">
-                <div class="row">
-                    <i class='bx bxl-github' ></i>
-                    <i class='bx bxl-figma'></i>
-                    <i class='bx bxl-java' ></i>
-                    <i class='bx bxl-html5' ></i>
-                    <h3> Technical Skills</h3>
-                    <p> Object Oriented Programming Datastructures and Algorithms User Interface Design have been a part of my coursework in the first semester</p>
+        <!--Start Experience----->
+        <section class="experience" id="experience">
+            <div class="center">
+                <span class="section-index">04</span>
+                <h2>Experience</h2>
+            </div>
 
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="timeline-date">[Add dates]</span>
+                    <div class="timeline-content">
+                        <h3>Product Designer</h3>
+                        <p class="timeline-org">MEDITECH, Boston</p>
+                    </div>
                 </div>
+            </div>
 
-                <div class="row">
-                    <i class='bx bxl-css3' ></i>
-                    <i class='bx bxl-javascript' ></i>
-                    <i class='bx bxl-visual-studio' ></i>
-                    <i class='bx bxl-flutter' ></i>
-                    <h3> Technical Skills</h3>
-                    <p>Having taken up Software Development course this semester which includes a capstone project. I have been implementing individual projects.</p>
+            <div class="center">
+                <h2>Education</h2>
+            </div>
 
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="timeline-date">2024</span>
+                    <div class="timeline-content">
+                        <h3>MS, Computer Science</h3>
+                        <p class="timeline-org">UMass Boston</p>
+                    </div>
                 </div>
-
-                <div class="row">
-                    <i class='bx bxl-python'></i>
-                    <i class='bx bxl-postgresql'></i>
-                    <i class='bx bxl-c-plus-plus' ></i>
-                    <i class='bx bxl-microsoft-teams' ></i>
-                    <h3> Technical Skills</h3>
-                    <p>I have completed projects and courses in JAVA| C++ | Python | SQL and I like to do certified courses on the side to gain more knowledge.</p>
-
+                <div class="timeline-item">
+                    <span class="timeline-date">2022</span>
+                    <div class="timeline-content">
+                        <h3>BE, Computer Engineering</h3>
+                        <p class="timeline-org">University of Mumbai</p>
+                    </div>
                 </div>
-
             </div>
         </section>
 
@@ -161,6 +261,7 @@
 
         <section class="contact" id="contact">
             <div class="contact-form" >
+                <span class="section-index">05</span>
                 <h2> Hire Me</h2>
                 <p>I am available for full-time opportunities in Product Design and Software Engineering roles.
                 You can connect to me via E-mail: Sanjananakhwa1309@gmail.com
@@ -187,6 +288,9 @@
 
         <!-----footer Start------>
         <div class="footer">
+            <div class="footer-contact">
+                <a href="mailto:Sanjananakhwa1309@gmail.com">Sanjananakhwa1309@gmail.com</a>
+            </div>
             <div class="footer-social">
                 <a href="https://github.com/SanjanaNakhwa" target="_blank" aria-label="GitHub"><i class='bx bxl-github'></i></a>
                 <a href="https://www.linkedin.com/in/sanjana-nakhwa-4b2145129/" target="_blank" aria-label="LinkedIn"><i class='bx bxl-linkedin-square'></i></a>
