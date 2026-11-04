@@ -1,11 +1,32 @@
 const header = document.querySelector("header");
-
-window.addEventListener("scroll", function() {
-    header.classList.toggle("sticky", window.scrollY > 0);
-});
-
 const menu = document.querySelector('#menu-icon');
 const navbar = document.querySelector('.navbar');
+
+let lastScrollY = window.scrollY;
+
+window.addEventListener("scroll", function() {
+    const currentScrollY = window.scrollY;
+    header.classList.toggle("sticky", currentScrollY > 0);
+
+    const menuOpen = navbar.classList.contains('active');
+    const keyboardFocusInHeader = header.contains(document.activeElement) && document.activeElement !== document.body;
+    const scrollingDown = currentScrollY > lastScrollY;
+    const pastThreshold = currentScrollY > 160;
+
+    if (menuOpen || keyboardFocusInHeader) {
+        header.classList.remove('header-hidden');
+    } else if (scrollingDown && pastThreshold) {
+        header.classList.add('header-hidden');
+    } else if (!scrollingDown) {
+        header.classList.remove('header-hidden');
+    }
+
+    lastScrollY = currentScrollY;
+}, { passive: true });
+
+header.addEventListener('focusin', () => {
+    header.classList.remove('header-hidden');
+});
 
 menu.addEventListener('click', () => {
     menu.classList.toggle('bx-x');

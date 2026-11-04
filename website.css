@@ -203,6 +203,10 @@ header.sticky{
   border-bottom-color: var(--border-color);
 }
 
+header.header-hidden{
+  transform: translateY(-100%);
+}
+
 /* ---------- Layout ---------- */
 section{
   padding: 130px 15%;
@@ -235,6 +239,36 @@ section{
   flex-direction: column;
   justify-content: center;
   padding: 160px 6% 60px;
+  overflow: hidden;
+}
+
+.home-bg{
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.home-bg img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  filter: grayscale(100%) brightness(0.4) contrast(1.05);
+}
+
+.home-bg::after{
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10, 10, 11, 0.15) 0%, rgba(10, 10, 11, 0.3) 65%, var(--bg-color) 100%),
+    rgba(10, 10, 11, 0.8);
+}
+
+.home-inner,
+.hero-meta{
+  position: relative;
+  z-index: 1;
 }
 
 .home-inner{
@@ -861,6 +895,22 @@ form textarea::placeholder{
   opacity: 0;
   transform: translateY(28px);
   transition: opacity .8s ease, transform .8s ease;
+}
+
+/* Staggered editorial timing for card grids */
+.featured-grid .feature-card:nth-child(2),
+.project-content .box:nth-child(2),
+.skills-content .row:nth-child(2){
+  transition-delay: 0.12s;
+}
+
+.project-content .box:nth-child(3),
+.skills-content .row:nth-child(3){
+  transition-delay: 0.24s;
+}
+
+.project-content .box:nth-child(4){
+  transition-delay: 0.36s;
 }
 
 .reveal.visible{
