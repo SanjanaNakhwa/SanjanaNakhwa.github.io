@@ -329,7 +329,7 @@ section{
   box-shadow: 0 24px 48px rgba(23, 24, 28, 0.1);
 }
 
-.feature-tag{
+.tag{
   display: inline-block;
   padding: 5px 14px;
   border-radius: 999px;
@@ -341,8 +341,14 @@ section{
   text-transform: uppercase;
 }
 
-.feature-tag-progress{
+.tag-progress{
   background: var(--text-color);
+}
+
+.tag-soon{
+  background: var(--second-bg-color);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
 }
 
 .feature-card h3{
@@ -559,11 +565,14 @@ section{
   background: var(--main-color);
 }
 
-.box p{
+.box .tag{
+  margin: 4px 0 12px;
+}
+
+.box h3{
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--text-color);
   font-family: var(--heading-font);
   font-size: 1.05rem;
   font-weight: 600;
@@ -571,7 +580,16 @@ section{
   margin-bottom: 8px;
 }
 
-.box p::before{
+.box h3 a{
+  color: var(--text-color);
+  transition: color .25s ease;
+}
+
+.box h3 a:hover{
+  color: var(--main-color);
+}
+
+.box h3::before{
   content: '';
   width: 8px;
   height: 8px;
@@ -580,11 +598,48 @@ section{
   flex-shrink: 0;
 }
 
-.box h5{
+.box p{
   color: var(--second-color);
   font-size: 15px;
   font-weight: 400;
   line-height: 24px;
+}
+
+.projects-page{
+  padding-top: 170px;
+}
+
+.projects-intro{
+  max-width: 700px;
+  margin: 0 auto 2rem;
+}
+
+.projects-intro h1{
+  font-size: var(--h2-font);
+  letter-spacing: -1.5px;
+  margin-bottom: 16px;
+}
+
+.project-row{
+  margin-top: 5rem;
+}
+
+.project-row:first-of-type{
+  margin-top: 3rem;
+}
+
+.projects-footnote{
+  text-align: center;
+  margin-top: 5rem;
+  color: var(--second-color);
+  font-size: 0.95rem;
+}
+
+.projects-footnote a{
+  color: var(--main-color);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 500;
 }
 
 /* ---------- Contact ---------- */
@@ -811,6 +866,14 @@ form textarea:focus{
   .project-content{
     grid-template-columns: 1fr;
   }
+
+  .projects-page{
+    padding-top: 130px;
+  }
+
+  .project-row{
+    margin-top: 3.5rem;
+  }
 }
 
 @media (max-width: 560px){
@@ -818,6 +881,10 @@ form textarea:focus{
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
+  }
+
+  .header-links{
+    gap: 12px;
   }
 }
 
