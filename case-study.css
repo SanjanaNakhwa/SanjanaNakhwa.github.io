@@ -31,8 +31,8 @@
 }
 
 .cs-hero h1{
-  font-size: clamp(2.4rem, 6vw, 4.2rem);
-  letter-spacing: -1.5px;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  letter-spacing: 2px;
   line-height: 1.05;
   margin-bottom: 18px;
 }
@@ -142,10 +142,10 @@
 
 .cs-stats .stat-num{
   font-family: var(--heading-font);
-  font-size: 2.2rem;
-  font-weight: 700;
+  font-size: 2.4rem;
+  font-weight: 400;
   color: var(--main-color);
-  letter-spacing: -1px;
+  letter-spacing: 1px;
   line-height: 1.1;
   margin-bottom: 8px;
 }
@@ -172,14 +172,14 @@
 }
 
 .cs-body h2{
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
-  letter-spacing: -0.8px;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  letter-spacing: 1.5px;
   margin-bottom: 20px;
 }
 
 .cs-body h3{
-  font-size: 1.15rem;
-  letter-spacing: -0.3px;
+  font-size: 1.25rem;
+  letter-spacing: 1px;
   margin: 28px 0 10px;
 }
 

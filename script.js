@@ -20,7 +20,7 @@ navbar.querySelectorAll('a').forEach(link => {
 });
 
 const revealTargets = document.querySelectorAll(
-    '.about-text, .center, .row, .box, .contact-form'
+    '.about-text, .about-photo, .center, .row, .box, .feature-card, .contact-form'
 );
 revealTargets.forEach(el => el.classList.add('reveal'));
 
@@ -34,3 +34,33 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 
 revealTargets.forEach(el => revealObserver.observe(el));
+
+const sectionLinks = Array.from(navbar.querySelectorAll('a[href^="#"]'));
+
+if (sectionLinks.length) {
+    // Sections without their own nav link (e.g. Featured Work) fall back to
+    // the nearest preceding nav-mapped section, so the active indicator
+    // never gets stuck while scrolling past them.
+    const sectionNavMap = [
+        { id: 'home', href: '#home' },
+        { id: 'featured', href: '#home' },
+        { id: 'about', href: '#about' },
+        { id: 'skills', href: '#skills' },
+        { id: 'contact', href: '#contact' }
+    ].filter(entry => document.getElementById(entry.id) && sectionLinks.some(a => a.getAttribute('href') === entry.href));
+
+    if (sectionNavMap.length) {
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const mapping = sectionNavMap.find(m => m.id === entry.target.id);
+                const link = mapping && sectionLinks.find(a => a.getAttribute('href') === mapping.href);
+                if (!link) return;
+                sectionLinks.forEach(a => a.classList.remove('active'));
+                link.classList.add('active');
+            });
+        }, { rootMargin: '-45% 0px -45% 0px' });
+
+        sectionNavMap.forEach(m => sectionObserver.observe(document.getElementById(m.id)));
+    }
+}
