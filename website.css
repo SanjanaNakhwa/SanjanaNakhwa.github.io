@@ -30,6 +30,16 @@ body{
     color: var(--text-color);
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible{
+  outline: 2.5px solid var(--main-color);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 h1, h2, h3, h4, h5{
   font-family: var(--heading-font);
   font-weight: 600;
@@ -102,6 +112,24 @@ header{
   z-index: 1001;
   cursor: pointer;
   display: none;
+}
+
+.header-links{
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.h-link{
+  color: var(--text-color);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  transition: color 0.25s;
+}
+
+.h-link:hover{
+  color: var(--main-color);
 }
 
 .h-btn{
@@ -695,5 +723,27 @@ form textarea:focus{
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  *{
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .reveal{
+    opacity: 1;
+    transform: none;
+  }
+
+  .btn:hover,
+  .row:hover,
+  .box:hover,
+  .box a:hover img{
+    transform: none;
   }
 }
