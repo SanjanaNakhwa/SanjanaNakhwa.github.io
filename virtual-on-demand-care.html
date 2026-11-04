@@ -15,21 +15,22 @@
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     </head>
 
     <body>
         <!-----Start header----->
         <header>
             <a href="index.html" class="logo">Sanjana<span class="dot">.</span></a>
-            <div class="bx bx-menu" id="menu-icon"></div>
+            <div class="bx bx-menu" id="menu-icon" role="button" tabindex="0" aria-expanded="false" aria-label="Open menu" aria-controls="mobile-menu"></div>
 
             <ul class="navbar">
                 <li><a href="index.html#home">Home</a></li>
-                <li><a href="index.html#about">About Me</a></li>
+                <li><a href="index.html#work">Work</a></li>
+                <li><a href="index.html#about">About</a></li>
                 <li><a href="index.html#skills">Skills</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="index.html#contact">Contact Me</a></li>
+                <li><a href="index.html#experience">Experience</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
             </ul>
             <div class="header-links">
                 <a href="https://drive.google.com/file/d/1oSSaN0bIZUw6XDy7yeFsNGyiXoFrWHPi/view?usp=sharing" class="h-link" target="_blank" rel="noopener">Resume</a>
@@ -37,9 +38,26 @@
             </div>
         </header>
 
+        <!-------Start mobile menu overlay------->
+        <div class="mobile-menu" id="mobile-menu">
+            <ul>
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#work">Work</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#experience">Experience</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu-links">
+                <a href="https://drive.google.com/file/d/1oSSaN0bIZUw6XDy7yeFsNGyiXoFrWHPi/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+                <a href="https://www.linkedin.com/in/sanjana-nakhwa-4b2145129/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="mailto:Sanjananakhwa1309@gmail.com">Email</a>
+            </div>
+        </div>
+
         <main class="case-study">
             <section class="cs-hero">
-                <a href="projects.html" class="back-link"><i class='bx bx-left-arrow-alt'></i> Back to Projects</a>
+                <a href="index.html#work" class="back-link"><i class='bx bx-left-arrow-alt'></i> Back to Work</a>
 
                 <p class="kicker">Case Study <span class="accent-mark">*</span></p>
                 <h1>Virtual On-Demand Care</h1>
@@ -101,7 +119,7 @@
             </article>
 
             <div class="cs-cta cs-cta-bottom">
-                <a href="projects.html" class="btn outline">Back to Projects</a>
+                <a href="index.html#work" class="btn outline">Back to Work</a>
             </div>
         </main>
 
