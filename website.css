@@ -358,8 +358,7 @@ section{
     rgba(10, 10, 11, 0.8);
 }
 
-.home-inner,
-.hero-meta{
+.home-inner{
   position: relative;
   z-index: 1;
 }
@@ -511,30 +510,6 @@ section{
   font-size: 1.4rem;
   color: var(--text-color);
   line-height: 1.2;
-}
-
-.hero-meta{
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 80px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border-color);
-  color: var(--second-color);
-  font-size: 13px;
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
-}
-
-.scroll-cue{
-  color: var(--text-color);
-  font-size: 22px;
-  animation: bounce 2.2s infinite;
-}
-
-@keyframes bounce{
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(6px); }
 }
 
 /* ---------- Buttons ---------- */
@@ -1189,10 +1164,6 @@ form textarea::placeholder{
     padding-top: 130px;
   }
 
-  .hero-meta{
-    margin-top: 50px;
-  }
-
   #menu-icon{
     display: initial;
   }
@@ -1239,12 +1210,6 @@ form textarea::placeholder{
 }
 
 @media (max-width: 560px){
-  .hero-meta{
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
-
   .header-links{
     gap: 12px;
   }
