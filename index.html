@@ -33,22 +33,25 @@
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About Me</a></li>
                 <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
+                <li><a href="projects.html">Projects</a></li>
                 <li><a href="#contact">Contact Me</a></li>
 
             </ul>
-            <a href="#" class="h-btn" onclick="location.href='https://www.linkedin.com/in/sanjana-nakhwa-4b2145129/'">Let's Connect</a>
+            <div class="header-links">
+                <a href="https://drive.google.com/file/d/1oSSaN0bIZUw6XDy7yeFsNGyiXoFrWHPi/view?usp=sharing" class="h-link" target="_blank" rel="noopener">Resume</a>
+                <a href="https://www.linkedin.com/in/sanjana-nakhwa-4b2145129/" class="h-btn" target="_blank" rel="noopener">Let's Connect</a>
+            </div>
 
         </header>
 
         <!------Start home------->
         <section class="home" id="home">
             <div class="home-inner">
-                <p class="kicker">Hello, it's me <span class="accent-mark">*</span></p>
+                <p class="kicker">Product Designer, Healthcare <span class="accent-mark">*</span></p>
                 <h1 class="hero-name">Sanjana<br>Nakhwa</h1>
-                <p class="hero-role">I'm a Product Designer</p>
+                <p class="hero-role">I design secure, accessible product experiences for MEDITECH's MyHealth patient portal.</p>
                 <div class="hero-cta">
-                    <a href="#projects" class="btn">View My Work</a>
+                    <a href="#featured" class="btn">View My Work</a>
                     <a href="#contact" class="btn outline">Get In Touch</a>
                 </div>
             </div>
@@ -60,12 +63,40 @@
             </div>
         </section>
 
+        <!------Start Featured Work------->
+        <section class="featured" id="featured">
+            <div class="center">
+                <h2>Featured Work</h2>
+                <p>Selected case studies from healthcare product work at MEDITECH.</p>
+            </div>
 
+            <div class="featured-grid">
+                <a href="mfa-secure-signin.html" class="feature-card">
+                    <span class="feature-tag">Case Study</span>
+                    <h3>Secure Sign-In (MFA)</h3>
+                    <p class="feature-role">Lead Product Designer, MEDITECH</p>
+                    <p class="feature-outcome">Shipped to production and adopted by 30+ healthcare organizations.</p>
+                    <span class="feature-link">Read the case study <i class='bx bx-right-arrow-alt'></i></span>
+                </a>
+
+                <a href="projects.html#onboarding-scheduling" class="feature-card">
+                    <span class="feature-tag feature-tag-progress">In Progress</span>
+                    <h3>Patient Onboarding Scheduling</h3>
+                    <p class="feature-role">Product Designer, MEDITECH</p>
+                    <p class="feature-outcome">Currently in design for the MyHealth patient portal.</p>
+                    <span class="feature-link">See status <i class='bx bx-right-arrow-alt'></i></span>
+                </a>
+            </div>
+
+            <div class="featured-more">
+                <a href="projects.html" class="btn outline">See All Projects</a>
+            </div>
+        </section>
 
         <!------Start About------->
         <section class="about" id="about">
             <div class="about-text">
-                <h5>Product Designer</h5>
+                <p class="eyebrow">Product Designer</p>
                 <h2>About Me</h2>
                 <p>Good design is invisible — bad design ruins your whole week. I'm Sanjana, a product designer focused on building SaaS experiences that are accessible, scalable, and actually easy to use.</p>
                 <p>I've designed and shipped product flows within MEDITECH's SaaS healthcare platform, including secure sign-in and onboarding for the MyHealth Patient Portal, plus independent projects like Nudge on the side.</p>
@@ -112,59 +143,6 @@
                     <p>I have completed projects and courses in JAVA| C++ | Python | SQL and I like to do certified courses on the side to gain more knowledge.</p>
 
                 </div>
-
-            </div>
-        </section>
-
-
-        <!-------Start Projects--------->
-
-        <section class="projects" id="projects">
-            <div class="center">
-                <h2>My Projects</h2>
-                <p>I had fun working on these projects! Some were individual and some were with a group!</p>
-            </div>
-
-            <div class="project-content">
-                <div class = "box">
-                    <a href="mfa-secure-signin.html" class="cover-placeholder">
-                        <i class='bx bxs-shield-alt-2'></i>
-                        <span>Secure Sign-In / MFA</span>
-                    </a>
-                    <p> Secure Sign-In (MFA) — Meditech</p>
-                    <h5> Designed the multi-factor authentication experience for a healthcare patient portal as Lead Product Designer. Shipped to production, adopted by 30+ healthcare organizations. </h5>
-
-                </div>
-
-                <div class = "box">
-                    <a href="https://docs.google.com/presentation/d/1Ra1tUiDpz4Dug1u9DEzaxDh7GaKSR0pLDv9DFF6V6QE/edit?usp=sharing"><img src ="images/F.JPG"></a>
-                    <p> Insight Mobile App</p>
-                    <h5> Designing a UI using Figma and converting into HTML and CSS using plugins </h5>
-
-                </div>
-
-                <div class = "box">
-                    <a href="https://docs.google.com/presentation/d/1xqUFA2Vw58Pt1L1vvdsGsOhSmO1iFcQC8mF7hB_hzKE/edit?usp=sharing"><img src ="images
-/ExpenseTracker.jpg"></a>
-                    <p> Expense Tracker</p>
-                    <h5> Designing a user-centric interface for an expense tracker app involves creating an intuitive, and efficient platform that caters to the needs of diverse users. </h5>
-
-                </div>
-
-                <div class = "box">
-                    <a href="accessibility-ux.html"><img src ="images/ss.jpg"></a>
-                    <p> Enhancing UX through Accessibility</p>
-                    <h5> A research deck on WCAG principles, practical implementation techniques, and what accessible design looks like in practice.</h5>
-
-                </div>
-
-                <div class = "box">
-                    <a href="https://github.com/SanjanaNakhwa/SanjanaNakhwa.github.io"><img src ="images/P.JPG"></a>
-                    <p> This Portfolio</p>
-                    <h5> This website uses HTML5, CSS for the frontend and a little bit of JS and is hosted on <i class='bx bxl-github' ></i></h5>
-
-                </div>
-
 
             </div>
         </section>
