@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,44 +11,37 @@
         <meta property="og:description" content="Product Designer at MEDITECH specializing in healthcare SaaS. See case studies from the MyHealth patient portal.">
         <meta property="og:type" content="website">
         <meta property="og:image" content="https://sanjananakhwa.github.io/images/Sanjana.JPG">
-        <link rel="stylesheet" type="text/css" href="./website.css">
-
-
-        <link rel="stylesheet"
-        href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@400&family=Epilogue:wght@300;400;500&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+        <link rel="stylesheet" type="text/css" href="./website.css">
     </head>
 
+    <body class="home-page">
+        <a class="skip-link" href="#main">Skip to content</a>
 
-    <body>
-        <!-----Start header----->
+        <!-- Nav -->
         <header>
-            <a href="#home" class="logo">Sanjana<span class="dot">.</span></a>
+            <a href="#home" class="logo">Sanjana Nakhwa</a>
             <div class="bx bx-menu" id="menu-icon" role="button" tabindex="0" aria-expanded="false" aria-label="Open menu" aria-controls="mobile-menu"></div>
 
             <ul class="navbar">
-                <li><a href="#home">Home</a></li>
                 <li><a href="#work">Work</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#contact">Contact</a></li>
-
             </ul>
             <div class="header-links">
                 <a href="https://drive.google.com/file/d/1oSSaN0bIZUw6XDy7yeFsNGyiXoFrWHPi/view?usp=sharing" class="h-link" target="_blank" rel="noopener">Resume</a>
                 <a href="https://www.linkedin.com/in/sanjana-nakhwa-4b2145129/" class="h-btn" target="_blank" rel="noopener">Let's Connect</a>
             </div>
-
         </header>
 
-        <!-------Start mobile menu overlay------->
         <div class="mobile-menu" id="mobile-menu">
             <ul>
-                <li><a href="#home">Home</a></li>
                 <li><a href="#work">Work</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
@@ -62,246 +55,227 @@
             </div>
         </div>
 
-        <!------Start home------->
-        <section class="home" id="home">
-            <div class="home-bg">
-                <img src="images/Sanjana.JPG" alt="" loading="eager">
-            </div>
-            <div class="home-inner">
-                <div class="home-text">
-                    <p class="kicker">Product Designer, Healthcare <span class="accent-mark">*</span></p>
-                    <h1 class="hero-name">Sanjana<br>Nakhwa</h1>
-                    <p class="hero-role">I design secure, accessible product experiences for MEDITECH's MyHealth patient portal.</p>
-                    <div class="hero-cta">
-                        <a href="#work" class="btn">View My Work</a>
-                        <a href="#contact" class="btn outline">Get In Touch</a>
-                    </div>
-                </div>
+        <main id="main">
+            <!-- Hero -->
+            <section class="hero" id="home">
+                <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+                <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
 
-                <div class="id-card">
-                    <div class="id-card-inner">
-                        <div class="id-card-face id-card-front">
-                            <div class="id-card-photo">
-                                <img src="images/Sanjana.JPG" alt="" loading="eager">
-                            </div>
-                            <p class="id-card-name">Sanjana Nakhwa</p>
-                            <p class="id-card-title">Product Designer</p>
-                            <div class="id-card-line"></div>
-                        </div>
-                        <div class="id-card-face id-card-back">
-                            <p class="id-card-eyebrow">Specializing In</p>
-                            <p class="id-card-back-title">Healthcare Product Design</p>
-                            <p class="id-card-back-sub">MEDITECH &middot; MyHealth Patient Portal</p>
-                            <div class="id-card-line"></div>
+                <div class="hero-inner">
+                    <div class="hero-text">
+                        <p class="label hero-item">Product Designer &middot; Healthcare</p>
+                        <h1 class="hero-name hero-item">Sanjana<br><em>Nakhwa.</em></h1>
+                        <p class="hero-desc hero-item">I design secure, accessible product experiences for MEDITECH's MyHealth patient portal.</p>
+                        <div class="hero-cta hero-item">
+                            <a href="#work" class="btn">View My Work &rarr;</a>
+                            <a href="#contact" class="ghost">Get In Touch</a>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
 
-        <!------Start Featured Work------->
-        <section class="featured" id="work">
-            <div class="center">
-                <span class="section-index">01</span>
-                <h2>Featured Work</h2>
-                <p>Selected case studies from healthcare product work at MEDITECH.</p>
-            </div>
-
-            <div class="featured-grid">
-                <a href="mfa-secure-signin.html" class="feature-card">
-                    <span class="tag">Case Study</span>
-                    <h3>Secure Sign-In (MFA)</h3>
-                    <p class="feature-role">Lead Product Designer, MEDITECH</p>
-                    <p class="feature-outcome">Shipped to production and adopted by 30+ healthcare organizations.</p>
-                    <span class="feature-link">Read the case study <i class='bx bx-right-arrow-alt'></i></span>
-                </a>
-
-                <a href="onboarding-scheduling.html" class="feature-card">
-                    <span class="tag tag-progress">In Progress</span>
-                    <h3>Patient Onboarding Scheduling</h3>
-                    <p class="feature-role">Product Designer, MEDITECH</p>
-                    <p class="feature-outcome">Currently in design for the MyHealth patient portal.</p>
-                    <span class="feature-link">See status <i class='bx bx-right-arrow-alt'></i></span>
-                </a>
-            </div>
-        </section>
-
-        <!------Start More Projects------->
-        <section class="more-projects" id="more-projects">
-            <div class="center">
-                <h2>More Projects</h2>
-                <p>A few independent projects that show range outside healthcare.</p>
-            </div>
-
-            <div class="project-content">
-                <div class="box">
-                    <a href="spendwise.html"><img src="images/ExpenseTracker.jpg" alt="SpendWise expense tracking app screen" loading="lazy" width="600" height="260"></a>
-                    <span class="tag tag-soon">Coming Soon</span>
-                    <h3><a href="spendwise.html">SpendWise</a></h3>
-                    <p>A personal expense tracking app. Case study write-up in progress.</p>
-                </div>
-
-                <div class="box">
-                    <a href="nudge.html" class="cover-placeholder">
-                        <i class='bx bxs-bell'></i>
-                        <span>Nudge</span>
-                    </a>
-                    <span class="tag tag-soon">Coming Soon</span>
-                    <h3><a href="nudge.html">Nudge</a></h3>
-                    <p>An independent project on the side. Case study write-up in progress.</p>
-                </div>
-
-                <div class="box">
-                    <a href="pact.html" class="cover-placeholder">
-                        <i class='bx bxs-badge-check'></i>
-                        <span>Pact</span>
-                    </a>
-                    <span class="tag tag-soon">Coming Soon</span>
-                    <h3><a href="pact.html">Pact</a></h3>
-                    <p>An independent project on the side. Case study write-up in progress.</p>
-                </div>
-
-                <div class="box">
-                    <a href="behind-the-bar.html" class="cover-placeholder">
-                        <i class='bx bxs-coffee-alt'></i>
-                        <span>Behind the Bar</span>
-                    </a>
-                    <span class="tag tag-soon">Coming Soon</span>
-                    <h3><a href="behind-the-bar.html">Behind the Bar</a></h3>
-                    <p>An independent project on the side. Case study write-up in progress.</p>
-                </div>
-            </div>
-
-            <p class="projects-footnote">Also see <a href="guest-access-scheduling.html">Guest Access Scheduling</a>, <a href="virtual-on-demand-care.html">Virtual On-Demand Care</a>, <a href="accessibility-ux.html">a research deck on Accessibility &amp; WCAG</a>, and <a href="https://github.com/SanjanaNakhwa" target="_blank" rel="noopener">more on GitHub</a>.</p>
-        </section>
-
-        <!------Start About------->
-        <section class="about" id="about">
-            <div class="about-grid">
-                <div class="about-text">
-                    <span class="section-index">02</span>
-                    <p class="eyebrow">Product Designer</p>
-                    <h2>About Me</h2>
-                    <p>Good design is invisible, bad design ruins your whole week. I'm Sanjana, a product designer focused on building SaaS experiences that are accessible, scalable, and actually easy to use.</p>
-                    <p>I've designed and shipped product flows within MEDITECH's SaaS healthcare platform, including secure sign-in and onboarding for the MyHealth Patient Portal, plus independent projects like Nudge on the side. Off the clock, I'm usually hunting for the city's best cup of coffee.</p>
-                    <a href="https://drive.google.com/file/d/1oSSaN0bIZUw6XDy7yeFsNGyiXoFrWHPi/view?usp=sharing" class="btn" target="_blank">Download CV</a>
-                </div>
-
-                <div class="about-photo">
-                    <img src="images/Sanjana.JPG" alt="Sanjana Nakhwa" loading="lazy" width="480" height="600">
-                </div>
-            </div>
-        </section>
-
-        <!--Start Skills----->
-        <section class="skills" id="skills">
-            <div class="center">
-                <span class="section-index">03</span>
-                <h2>My Skills</h2>
-                <p>Tools and practices I rely on every day.</p>
-            </div>
-
-            <div class="skill-tags">
-                <span><i class='bx bxl-figma'></i> Figma</span>
-                <span><i class='bx bx-grid-alt'></i> Design Systems</span>
-                <span><i class='bx bx-universal-access'></i> Accessibility (WCAG)</span>
-                <span><i class='bx bx-code-alt'></i> Design-to-Dev Handoff</span>
-                <span><i class='bx bx-task'></i> JIRA</span>
-                <span><i class='bx bx-book-bookmark'></i> Confluence</span>
-            </div>
-        </section>
-
-        <!--Start Experience----->
-        <section class="experience" id="experience">
-            <div class="center">
-                <span class="section-index">04</span>
-                <h2>Experience</h2>
-            </div>
-
-            <div class="timeline">
-                <div class="timeline-item">
-                    <span class="timeline-date">[Add dates]</span>
-                    <div class="timeline-content">
-                        <h3>Product Designer</h3>
-                        <p class="timeline-org">MEDITECH, Boston</p>
+                    <div class="hero-stats hero-item" aria-label="Highlights">
+                        <div class="stat"><div class="stat-num">30+</div><div class="stat-cap">Healthcare orgs on Secure Sign-In</div></div>
+                        <div class="stat-rule" aria-hidden="true"></div>
+                        <div class="stat"><div class="stat-num">WCAG</div><div class="stat-cap">Accessibility in every flow</div></div>
+                        <div class="stat-rule" aria-hidden="true"></div>
+                        <div class="stat"><div class="stat-num">MyHealth</div><div class="stat-cap">Patient portal at MEDITECH</div></div>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <div class="center">
-                <h2>Education</h2>
-            </div>
+            <!-- Work -->
+            <section class="band band-alt" id="work">
+                <div class="section-header reveal">
+                    <p class="label">Selected Work</p>
+                    <h2 class="section-title">Featured <em>Work</em></h2>
+                    <p class="section-intro">Selected case studies from healthcare product work at MEDITECH.</p>
+                </div>
 
-            <div class="timeline">
-                <div class="timeline-item">
-                    <span class="timeline-date">2024</span>
-                    <div class="timeline-content">
-                        <h3>MS, Computer Science</h3>
-                        <p class="timeline-org">UMass Boston</p>
+                <div class="case-list">
+                    <a href="mfa-secure-signin.html" class="case-card reveal">
+                        <div class="case-index" aria-hidden="true">01</div>
+                        <div class="case-body">
+                            <div class="tags"><span class="tag">Case Study</span><span class="tag">Secure Sign-In</span><span class="tag">Accessibility</span></div>
+                            <h3 class="case-title">Secure Sign-In (MFA)</h3>
+                            <p class="case-desc">Lead Product Designer, MEDITECH. Shipped to production and adopted by 30+ healthcare organizations.</p>
+                        </div>
+                        <div class="case-arrow" aria-hidden="true">&rarr;</div>
+                    </a>
+
+                    <a href="onboarding-scheduling.html" class="case-card reveal">
+                        <div class="case-index" aria-hidden="true">02</div>
+                        <div class="case-body">
+                            <div class="tags"><span class="tag">In Progress</span><span class="tag">Patient Portal</span><span class="tag">Scheduling</span></div>
+                            <h3 class="case-title">Patient Onboarding Scheduling</h3>
+                            <p class="case-desc">Product Designer, MEDITECH. Currently in design for the MyHealth patient portal.</p>
+                        </div>
+                        <div class="case-arrow" aria-hidden="true">&rarr;</div>
+                    </a>
+                </div>
+
+                <div class="section-header section-header-sub reveal" id="more-projects">
+                    <p class="label">More Projects</p>
+                    <p class="section-intro">A few independent projects that show range outside healthcare.</p>
+                </div>
+
+                <div class="case-list">
+                    <a href="spendwise.html" class="case-card case-card-compact reveal">
+                        <div class="case-index" aria-hidden="true">03</div>
+                        <div class="case-body">
+                            <div class="tags"><span class="tag">Coming Soon</span><span class="tag">Personal Finance</span></div>
+                            <h3 class="case-title">SpendWise</h3>
+                            <p class="case-desc">A personal expense tracking app. Case study write-up in progress.</p>
+                        </div>
+                        <div class="case-arrow" aria-hidden="true">&rarr;</div>
+                    </a>
+                    <a href="nudge.html" class="case-card case-card-compact reveal">
+                        <div class="case-index" aria-hidden="true">04</div>
+                        <div class="case-body">
+                            <div class="tags"><span class="tag">Coming Soon</span><span class="tag">Independent</span></div>
+                            <h3 class="case-title">Nudge</h3>
+                            <p class="case-desc">An independent project on the side. Case study write-up in progress.</p>
+                        </div>
+                        <div class="case-arrow" aria-hidden="true">&rarr;</div>
+                    </a>
+                    <a href="pact.html" class="case-card case-card-compact reveal">
+                        <div class="case-index" aria-hidden="true">05</div>
+                        <div class="case-body">
+                            <div class="tags"><span class="tag">Coming Soon</span><span class="tag">Independent</span></div>
+                            <h3 class="case-title">Pact</h3>
+                            <p class="case-desc">An independent project on the side. Case study write-up in progress.</p>
+                        </div>
+                        <div class="case-arrow" aria-hidden="true">&rarr;</div>
+                    </a>
+                    <a href="behind-the-bar.html" class="case-card case-card-compact reveal">
+                        <div class="case-index" aria-hidden="true">06</div>
+                        <div class="case-body">
+                            <div class="tags"><span class="tag">Coming Soon</span><span class="tag">Independent</span></div>
+                            <h3 class="case-title">Behind the Bar</h3>
+                            <p class="case-desc">An independent project on the side. Case study write-up in progress.</p>
+                        </div>
+                        <div class="case-arrow" aria-hidden="true">&rarr;</div>
+                    </a>
+                </div>
+
+                <p class="projects-footnote reveal">Also see <a href="guest-access-scheduling.html">Guest Access Scheduling</a>, <a href="virtual-on-demand-care.html">Virtual On-Demand Care</a>, <a href="accessibility-ux.html">a research deck on Accessibility &amp; WCAG</a>, and <a href="https://github.com/SanjanaNakhwa" target="_blank" rel="noopener">more on GitHub</a>.</p>
+            </section>
+
+            <!-- About -->
+            <section class="band" id="about">
+                <div class="two-col">
+                    <div class="reveal">
+                        <div class="section-header">
+                            <p class="label">About</p>
+                            <h2 class="section-title">About <em>Me</em></h2>
+                        </div>
+                        <p class="lead">Good design is invisible, bad design ruins your whole week. I'm Sanjana, a product designer focused on building SaaS experiences that are <strong>accessible, scalable, and actually easy to use.</strong></p>
+                        <p class="lead">I've designed and shipped product flows within <strong>MEDITECH's SaaS healthcare platform</strong>, including secure sign-in and onboarding for the MyHealth Patient Portal, plus independent projects like Nudge on the side. Off the clock, I'm usually hunting for the city's best cup of coffee.</p>
+                        <a href="https://drive.google.com/file/d/1oSSaN0bIZUw6XDy7yeFsNGyiXoFrWHPi/view?usp=sharing" class="ghost about-cv" target="_blank" rel="noopener">Download CV &rarr;</a>
+                    </div>
+
+                    <div class="pillars reveal">
+                        <div class="pillar"><span class="pillar-n">01</span><div><h3>Accessible</h3><p>Accessibility (WCAG) built into secure sign-in and onboarding flows from the start.</p></div></div>
+                        <div class="pillar"><span class="pillar-n">02</span><div><h3>Scalable</h3><p>Design systems and design-to-dev handoff for a SaaS healthcare platform.</p></div></div>
+                        <div class="pillar"><span class="pillar-n">03</span><div><h3>Actually easy to use</h3><p>Good design is invisible. The patient should just experience a flow that makes sense.</p></div></div>
                     </div>
                 </div>
-                <div class="timeline-item">
-                    <span class="timeline-date">2022</span>
-                    <div class="timeline-content">
-                        <h3>BE, Computer Engineering</h3>
-                        <p class="timeline-org">University of Mumbai</p>
+            </section>
+
+            <!-- Skills -->
+            <section class="band" id="skills">
+                <div class="section-header reveal">
+                    <p class="label">Toolkit</p>
+                    <h2 class="section-title">My <em>Skills</em></h2>
+                    <p class="section-intro">Tools and practices I rely on every day.</p>
+                </div>
+
+                <div class="skill-grid">
+                    <div class="skill-block reveal">
+                        <span class="skill-glyph" aria-hidden="true">&#10022;</span>
+                        <h3>Design</h3>
+                        <ul><li>Figma</li><li>Design Systems</li></ul>
+                    </div>
+                    <div class="skill-block reveal">
+                        <span class="skill-glyph" aria-hidden="true">&#11041;</span>
+                        <h3>Accessibility</h3>
+                        <ul><li>Accessibility (WCAG)</li></ul>
+                    </div>
+                    <div class="skill-block reveal">
+                        <span class="skill-glyph" aria-hidden="true">&#9672;</span>
+                        <h3>Delivery</h3>
+                        <ul><li>Design-to-Dev Handoff</li><li>JIRA</li><li>Confluence</li></ul>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
+            <!-- Experience -->
+            <section class="band band-alt" id="experience">
+                <div class="section-header reveal">
+                    <p class="label">Background</p>
+                    <h2 class="section-title">Experience &amp; <em>Education</em></h2>
+                </div>
 
-        <!-------Start Contact------->
+                <div class="two-col">
+                    <div class="exp-list reveal">
+                        <div class="exp-item">
+                            <p class="exp-period">[Add dates]</p>
+                            <h3 class="exp-role">Product Designer</h3>
+                            <p class="exp-co">MEDITECH &middot; Boston</p>
+                            <ul>
+                                <li>Designed the multi-factor authentication experience for the MyHealth patient portal, adopted by 30+ healthcare organizations</li>
+                                <li>Designing a scheduling flow for new patients onboarding into the MyHealth patient portal</li>
+                            </ul>
+                        </div>
+                    </div>
 
-        <section class="contact" id="contact">
-            <div class="contact-form" >
-                <span class="section-index">05</span>
-                <h2> Hire Me</h2>
-                <p>I am available for full-time opportunities in Product Design and Software Engineering roles.
-                You can connect to me via E-mail: Sanjananakhwa1309@gmail.com
-                </p>
+                    <div class="edu-list reveal">
+                        <div class="edu-card"><p class="edu-year">2024</p><h3>MS, Computer Science</h3><p class="edu-school">UMass Boston</p></div>
+                        <div class="edu-card"><p class="edu-year">2022</p><h3>BE, Computer Engineering</h3><p class="edu-school">University of Mumbai</p></div>
+                        <div class="edu-card edu-open"><p class="edu-year">Open To</p><h3>Full-time opportunities</h3><p class="edu-school">Product Design and Software Engineering roles</p></div>
+                    </div>
+                </div>
+            </section>
 
-                <form action="https://formsubmit.co/07e470dccb90c2d477583b68c00cd62c" method="POST">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" name="email" placeholder="example@example.com">
+            <!-- Contact -->
+            <section class="band contact" id="contact">
+                <div class="two-col">
+                    <div class="reveal">
+                        <p class="label">Contact</p>
+                        <h2 class="contact-title">Hire <em>Me.</em></h2>
+                        <p class="contact-text">I am available for full-time opportunities in Product Design and Software Engineering roles. You can reach me by email at Sanjananakhwa1309@gmail.com.</p>
+                        <div class="contact-links">
+                            <a href="mailto:Sanjananakhwa1309@gmail.com" class="contact-link"><span aria-hidden="true">&#9993;&#xFE0E;</span> Email</a>
+                            <a href="https://www.linkedin.com/in/sanjana-nakhwa-4b2145129/" class="contact-link" target="_blank" rel="noopener"><span aria-hidden="true">in</span> LinkedIn</a>
+                            <a href="https://github.com/SanjanaNakhwa" class="contact-link" target="_blank" rel="noopener"><span aria-hidden="true">&#8997;</span> GitHub</a>
+                            <a href="https://drive.google.com/file/d/1oSSaN0bIZUw6XDy7yeFsNGyiXoFrWHPi/view?usp=sharing" class="contact-link" target="_blank" rel="noopener"><span aria-hidden="true">&darr;</span> Resume</a>
+                        </div>
+                    </div>
 
-                    <input type="hidden" name="_subject" value="New Portfolio Reach-out!">
+                    <form class="contact-form reveal" action="https://formsubmit.co/07e470dccb90c2d477583b68c00cd62c" method="POST">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="example@example.com">
 
-                    <label for="name">Your Name</label>
-                    <input type="text" id="name" name="name" placeholder="John Doe" required>
+                        <input type="hidden" name="_subject" value="New Portfolio Reach-out!">
 
-                    <label for="message">Your Message</label>
-                    <textarea id="message" name="message" placeholder="Hi, I would like to connect with you regarding..." cols="30" rows="10" required></textarea>
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="John Doe" required>
 
-                    <input type="submit" value="Submit" class="send">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" placeholder="Hi, I would like to connect with you regarding..." rows="5" required></textarea>
 
-               </form>
-            </div>
-        </section>
+                        <button type="submit" class="btn send">Send Message &rarr;</button>
+                    </form>
+                </div>
+            </section>
+        </main>
 
+        <footer class="footer">
+            <p>&copy; 2023 Sanjana Nakhwa &middot; All Rights Reserved &middot; Thank you for checking out my website</p>
+            <a href="#home" class="footer-top">Back to top &uarr;</a>
+        </footer>
 
-        <!-----footer Start------>
-        <div class="footer">
-            <div class="footer-contact">
-                <a href="mailto:Sanjananakhwa1309@gmail.com">Sanjananakhwa1309@gmail.com</a>
-            </div>
-            <div class="footer-social">
-                <a href="https://github.com/SanjanaNakhwa" target="_blank" aria-label="GitHub"><i class='bx bxl-github'></i></a>
-                <a href="https://www.linkedin.com/in/sanjana-nakhwa-4b2145129/" target="_blank" aria-label="LinkedIn"><i class='bx bxl-linkedin-square'></i></a>
-                <a href="mailto:Sanjananakhwa1309@gmail.com" aria-label="Email"><i class='bx bx-envelope'></i></a>
-            </div>
-            <p>Copyright © 2023 | All Rights Reserved | ThankYou for checking out my Website!<span class ="heart">♥</span></p>
-        </div>
+        <div class="cursor-dot" aria-hidden="true"></div>
+        <div class="cursor-ring" aria-hidden="true"></div>
 
-
-
-
-        <!-------lINK TO JS-------->
         <script type="text/javascript" src="script.js"></script>
-
-
-
     </body>
-
-
 </html>
