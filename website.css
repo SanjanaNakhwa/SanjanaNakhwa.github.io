@@ -658,10 +658,12 @@ section{ position: relative; }
 /* ---------- Skills ---------- */
 #skills{ border-top: 1px solid var(--border); }
 
+/* Portrait, like a trading card */
 .skill-grid{
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-2);
+  grid-template-columns: repeat(3, minmax(0, 300px));
+  justify-content: center;
+  gap: var(--space-24);
 }
 
 .skill-block{
@@ -751,17 +753,37 @@ section{ position: relative; }
 
 .skill-stage{ position: relative; }
 
-.skill-card{ display: flex; flex-direction: column; }
+.skill-card{ display: flex; flex-direction: column; aspect-ratio: 5 / 7; }
 .card-tilt,
 .card-inner{ height: 100%; }
 .card-inner{ position: relative; }
 
 .skill-block > *{ position: relative; z-index: 1; }
 
+/* Card footer, like the base line of a trading card */
+.card-front::after{
+  content: "Toolkit";
+  content: "Toolkit" / "";
+  position: absolute;
+  left: var(--space-32);
+  right: var(--space-32);
+  bottom: var(--space-32);
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--border-gold);
+  line-height: 1;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  z-index: 1;
+}
+
 .card-no{
   position: absolute !important;
-  top: var(--space-20);
-  right: var(--space-24);
+  top: var(--space-40);
+  right: var(--space-32);
+  line-height: 1.6rem; /* centres it on the glyph beside it */
   font-family: var(--font-mono);
   font-size: 0.6rem;
   letter-spacing: 0.14em;
@@ -1555,7 +1577,7 @@ body.cursor-hover .cursor-ring{
   }
   .case-index{ display: none; }
 
-  .skill-grid{ grid-template-columns: 1fr; }
+  .skill-grid{ grid-template-columns: minmax(0, 320px); }
 
   .projects-page{ padding-top: 140px; }
 
