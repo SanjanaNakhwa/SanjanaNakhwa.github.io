@@ -665,6 +665,9 @@ section{ position: relative; }
 }
 
 .skill-block{
+  position: relative;
+  height: 100%;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
   padding: var(--space-40) var(--space-32);
@@ -729,6 +732,440 @@ section{ position: relative; }
 .skill-block li.has-logo:hover .tool-logo{
   fill: var(--accent-hover);
   border-color: var(--accent);
+}
+
+/* ---------- Skills pack: collectible card reveal ----------
+   Without JS, or with reduced motion, the cards simply sit face up.
+   script.js adds .pack-ready and .is-sealed to turn on the pack. */
+.sr-only{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skill-stage{ position: relative; }
+
+.skill-card{ display: flex; flex-direction: column; }
+.card-tilt,
+.card-inner{ height: 100%; }
+.card-inner{ position: relative; }
+
+.skill-block > *{ position: relative; z-index: 1; }
+
+.card-no{
+  position: absolute !important;
+  top: var(--space-20);
+  right: var(--space-24);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.card-back,
+.card-foil,
+.skill-pack,
+.pack-after{ display: none; }
+
+/* 3D wiring */
+.pack-ready{ transition: height 0.8s var(--ease); }
+
+.pack-ready .skill-card{
+  perspective: 1100px;
+  transition: transform 0.75s var(--ease), opacity 0.3s ease;
+  transition-delay: var(--deal-delay, 0s);
+}
+
+.pack-ready .card-tilt{
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease), box-shadow 0.4s ease;
+}
+.pack-ready .card-tilt.is-tracking{ transition: transform 0.1s linear, box-shadow 0.4s ease; }
+.pack-ready .card-tilt.is-tracking{ box-shadow: 0 24px 48px -24px rgba(201,169,110,0.25); }
+
+.pack-ready .card-inner{
+  transform-style: preserve-3d;
+  transition: transform 0.85s var(--ease);
+  transition-delay: var(--flip-delay, 0s);
+}
+
+.pack-ready .card-face{
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.pack-ready .card-back{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-28);
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  border: 1px solid var(--border-gold);
+  background:
+    radial-gradient(circle at 50% 46%, rgba(201,169,110,0.2), transparent 55%),
+    repeating-linear-gradient(45deg, rgba(201,169,110,0.1) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(-45deg, rgba(201,169,110,0.1) 0 1px, transparent 1px 16px),
+    linear-gradient(160deg, var(--burgundy-mid), var(--burgundy) 55%, #1a050a);
+}
+.card-back::before{
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(201,169,110,0.35);
+  pointer-events: none;
+}
+
+.card-back-mark{
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 2.2rem;
+  color: var(--accent);
+}
+.card-back-mark::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--accent);
+  background: rgba(8,6,8,0.55);
+  transform: rotate(45deg);
+  z-index: -1;
+}
+
+.card-back-label{
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Foil: sits under the text so the copy keeps its contrast */
+.pack-ready .card-foil{
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(farthest-corner circle at var(--mx, 50%) var(--my, 50%), rgba(255,236,200,0.22), transparent 45%),
+    repeating-linear-gradient(-62deg, rgba(240,236,228,0.035) 0 1px, transparent 1px 5px),
+    linear-gradient(115deg, transparent 18%, rgba(201,169,110,0.3) 34%, rgba(184,122,138,0.3) 44%, rgba(240,236,228,0.2) 51%, rgba(201,169,110,0.3) 60%, rgba(92,16,35,0.35) 70%, transparent 82%);
+  background-size: 100% 100%, 100% 100%, 260% 260%;
+  background-position: center, center, var(--fx, 50%) var(--fy, 50%);
+  transition: opacity 0.45s ease;
+}
+.card-tilt.is-tracking .card-foil{ opacity: 1; }
+.card-tilt.is-tracking .skill-block{ border-color: var(--border-gold); }
+
+/* One sweep of shine as each card lands face up */
+.is-open .skill-card:not(.is-face-down) .card-foil{
+  animation: foil-sweep 1.4s var(--ease) 1 both;
+  animation-delay: calc(var(--flip-delay, 0s) + 0.25s);
+}
+@keyframes foil-sweep{
+  0%  { opacity: 0;   background-position: center, center, 0% 0%; }
+  40% { opacity: 0.9; }
+  100%{ opacity: 0;   background-position: center, center, 100% 100%; }
+}
+
+/* Sealed: cards wait face down, stacked behind the pack body.
+   JS sets --dx/--dy (to the pack centre), --ds (scale to fit), --rise,
+   and --sx/--sy/--sr (small offsets so the stack looks hand-held). */
+.pack-ready .skill-card{ position: relative; z-index: 1; }
+
+.is-sealed .skill-card{
+  transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(var(--ds, 0.6));
+  pointer-events: none;
+}
+.is-sealed .card-inner,
+.pack-ready .skill-card.is-face-down .card-inner{ transform: rotateY(180deg); }
+
+/* Each dealt card is a button until it is turned over */
+.card-flip{
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.card-flip:focus-visible{ outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+.skill-card:has(.card-flip:not([hidden]):hover) .card-back{ border-color: var(--accent); }
+
+.card-back-cue{
+  position: absolute;
+  bottom: var(--space-28);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted-strong);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.is-open .card-back-cue{ opacity: 1; }
+
+.pack-replay.is-waiting{ visibility: hidden; }
+
+/* Out of the pack: the stack lifts above the torn edge, still face down */
+.is-rising .skill-card{
+  transform:
+    translate(calc(var(--dx, 0px) + var(--sx, 0px)), calc(var(--dy, 0px) - var(--rise, 120px) + var(--sy, 0px)))
+    rotate(var(--sr, 0deg))
+    scale(var(--ds, 0.6));
+  transition-duration: 0.8s;
+}
+
+/* The pack */
+.pack-ready .skill-pack{
+  display: block;
+  position: absolute;
+  top: var(--space-48); /* headroom for the stack as it comes out */
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: min(300px, 86%);
+  z-index: 5;
+  text-align: center;
+  perspective: 1100px;
+}
+.pack-ready .skill-pack[hidden]{ display: none; }
+
+.pack-wrapper{
+  --pack-h: 380px;
+  position: relative;
+  width: 100%;
+  height: var(--pack-h);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.6s var(--ease), opacity 0.6s ease, translate 0.7s var(--ease);
+  animation: pack-float 4.5s ease-in-out infinite;
+}
+.pack-wrapper.is-tracking{ transition: transform 0.1s linear, opacity 0.6s ease, translate 0.7s var(--ease); animation-play-state: paused; }
+.pack-wrapper.is-tearing{ animation-play-state: paused; }
+
+.pack-body,
+.pack-strip{
+  border: 1px solid var(--border-gold);
+  background:
+    repeating-linear-gradient(45deg, rgba(201,169,110,0.06) 0 1px, transparent 1px 18px),
+    linear-gradient(165deg, var(--burgundy-mid) 0%, var(--burgundy) 50%, #1a050a 100%);
+  background-size: 100% var(--pack-h);
+  background-position: top left;
+}
+
+.pack-body{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+  padding: var(--space-48) var(--space-24) var(--space-32);
+  color: var(--text);
+}
+.is-torn .pack-body{
+  clip-path: polygon(0.00% 44px, 4.17% 51px, 8.33% 44px, 12.50% 49px, 16.67% 44px, 20.83% 51px, 25.00% 44px, 29.17% 53px, 33.33% 44px, 37.50% 49px, 41.67% 44px, 45.83% 49px, 50.00% 44px, 54.17% 53px, 58.33% 44px, 62.50% 49px, 66.67% 44px, 70.83% 51px, 75.00% 44px, 79.17% 53px, 83.33% 44px, 87.50% 49px, 91.67% 44px, 95.83% 53px, 100.00% 44px, 100% 100%, 0% 100%);
+  border-top-color: transparent;
+}
+
+/* Crimped seal along the bottom */
+.pack-body::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  border-top: 1px solid var(--border-gold);
+  background: repeating-linear-gradient(90deg, rgba(201,169,110,0.45) 0 1px, transparent 1px 5px);
+  pointer-events: none;
+}
+
+/* The tear strip: the top of the pack, and the control that opens it */
+.pack-strip{
+  --tear: 0;
+  --dir: 1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 46px;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  border-bottom: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  z-index: 2;
+  transform-origin: var(--tear-origin, 100% 100%);
+  transform: translateY(calc(var(--tear) * -8px)) rotate(calc(var(--tear) * var(--dir) * 9deg));
+  transition: transform 0.45s var(--ease), opacity 0.45s ease;
+}
+.pack-strip:active{ cursor: grabbing; }
+.pack-strip.is-dragging{ transition: none; }
+.pack-strip:focus-visible{ outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+
+/* Crimp at the very top, perforation line along the bottom */
+.pack-strip::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  border-bottom: 1px solid var(--border-gold);
+  background: repeating-linear-gradient(90deg, rgba(201,169,110,0.45) 0 1px, transparent 1px 5px);
+}
+.pack-strip::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background:
+    linear-gradient(90deg, var(--accent-hover), var(--accent-hover)) no-repeat var(--tear-side, left) / calc(var(--tear) * 100%) 2px,
+    repeating-linear-gradient(90deg, rgba(201,169,110,0.6) 0 6px, transparent 6px 10px);
+  height: 2px;
+}
+
+.pack-tear-cue{
+  position: absolute;
+  left: var(--space-16);
+  bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  pointer-events: none;
+}
+.pack-tear-cue span{ display: inline-block; animation: tear-nudge 1.8s ease-in-out infinite; }
+@keyframes tear-nudge{
+  0%, 100%{ transform: translateX(0); }
+  50%     { transform: translateX(6px); }
+}
+
+.is-torn .pack-strip{
+  transform: translate(calc(var(--dir) * 140px), -110px) rotate(calc(var(--dir) * 32deg));
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.6s var(--ease), opacity 0.5s ease 0.1s;
+}
+
+.pack-foil{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: color-dodge;
+  background:
+    radial-gradient(farthest-corner circle at var(--mx, 30%) var(--my, 20%), rgba(255,236,200,0.28), transparent 40%),
+    linear-gradient(115deg, transparent 25%, rgba(201,169,110,0.3) 42%, rgba(184,122,138,0.3) 50%, rgba(201,169,110,0.25) 58%, transparent 75%);
+  background-size: 100% 100%, 280% 280%;
+  background-position: center, var(--fx, 0%) var(--fy, 0%);
+  animation: pack-shine 5s ease-in-out infinite;
+}
+.pack-wrapper.is-tracking .pack-foil{ animation: none; }
+
+.pack-body > span:not(.pack-foil){ position: relative; z-index: 1; }
+
+.pack-kicker,
+.pack-count{
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.pack-count{ color: var(--text-muted-strong); }
+
+.pack-title{
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--text);
+}
+.pack-title em{ font-style: italic; color: var(--accent); }
+
+.pack-hint{
+  margin-top: var(--space-16);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted-strong);
+  transition: opacity 0.3s ease;
+}
+
+@keyframes pack-float{
+  0%, 100%{ translate: 0 0; }
+  50%     { translate: 0 -6px; }
+}
+@keyframes pack-shine{
+  0%, 100%{ background-position: center, 0% 0%; }
+  50%     { background-position: center, 100% 100%; }
+}
+
+.is-torn .pack-hint{ opacity: 0; }
+
+/* Once the stack is out, the empty wrapper drops away */
+.is-unwrapped .pack-wrapper{
+  translate: 0 90px;
+  opacity: 0;
+  animation: none;
+  pointer-events: none;
+}
+
+.pack-ready .pack-after{
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-40);
+}
+.pack-replay{
+  background: none;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 900px){
+  .pack-wrapper{ --pack-h: 340px; }
+  .pack-title{ font-size: 3rem; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .skill-pack{ display: none !important; }
+  .is-sealed .skill-card{ transform: none; opacity: 1; pointer-events: auto; }
+  .is-sealed .card-inner,
+  .pack-ready .skill-card.is-face-down .card-inner{ transform: none; }
+  .card-flip{ display: none; }
+  .pack-ready .card-back{ display: none; }
+  .pack-ready{ height: auto !important; }
 }
 
 /* ---------- Experience and education ---------- */
