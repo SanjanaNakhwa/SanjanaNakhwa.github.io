@@ -708,6 +708,29 @@ section{ position: relative; }
   font-size: 0.6rem;
 }
 
+/* Official tool logos (Simple Icons), drawn in the gold accent */
+.skill-block li.has-logo::before{ content: none; }
+.skill-block ul:has(.has-logo) li::before{
+  flex: none;
+  width: 22px;
+  text-align: center;
+}
+
+.tool-logo{
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 4px;
+  fill: var(--accent);
+  border: 1px solid var(--border-gold);
+  background: var(--tag-fill);
+  transition: border-color 0.3s ease, fill 0.3s ease;
+}
+.skill-block li.has-logo:hover .tool-logo{
+  fill: var(--accent-hover);
+  border-color: var(--accent);
+}
+
 /* ---------- Experience and education ---------- */
 .exp-item{
   padding: var(--space-32) 0;
